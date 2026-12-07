@@ -1,27 +1,36 @@
-#include <bits/stdc++.h>
-
+#include <iostream>
+#define ll long long 
 using namespace std;
-
-const int N = 500 * 1000 + 13;
-
+constexpr int N=2e5+2;
+int T,n,t,a[N],st[N],l[N],r[N];
+ll ans;
 int main() {
-	int q;
-	scanf("%d", &q);
-	vector<int> t(q), x(q), y(q);
-	for (int i = 0; i < q; ++i) {
-		scanf("%d%d", &t[i], &x[i]);
-		if (t[i] == 2) scanf("%d", &y[i]);
-	}
-	vector<int> p(N);
-	iota(p.begin(), p.end(), 0);
-	vector<int> ans;
-	for (int i = q - 1; i >= 0; --i) {
-		if (t[i] == 1) {
-			ans.push_back(p[x[i]]);
-		} else {
-			p[x[i]] = p[y[i]];
+	ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+	cin>>T;
+	while(T--) {
+		cin>>n;
+		ans=0;
+		for(int i=1;i<=n;i++) cin>>a[i];
+		t=0,a[0]=-1e9,st[0]=0;
+		for(int i=1;i<=n;i++) {
+			while(a[st[t]]>a[i]) t--;
+			l[i]=st[t];
+			st[++t]=i;
 		}
+		t=0,a[n+1]=-1e9,st[0]=n+1;
+		for(int i=n;i;i--) {
+			while(a[st[t]]>a[i]) t--;
+			r[i]=st[t];
+			st[++t]=i;
+		}
+//		for(int i=1;i<=n;i++) 
+//			cout<<i<<' '<<l[i]<<' '<<r[i]<<'\n';
+		for(int i=1;i<=n;i++) {
+			if(l[i]+1==i) ans+=r[i]-i;
+			else if(i==r[i]-1) ans+=i-l[i];
+			else ans+=2;
+		}
+		cout<<ans<<'\n';
 	}
-	reverse(ans.begin(), ans.end());
-	for (int &x : ans) printf("%d ", x);
-} 
+	return 0;
+}

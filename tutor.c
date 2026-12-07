@@ -1,29 +1,25 @@
 #include <stdio.h>
-#define N (int)1e3+2
-int n,m;
-struct P {
-	int i;
-	struct P *nxt,*pre;
-} p[N],*it;
+#include <string.h>
+char *read(char *des) {
+	char *ret=des,ch=getchar();
+	for(;'a'<=ch&&ch<='z';ch=getchar()) 
+		*ret++ =ch; 
+	*ret='\0';
+	return des;
+}
+char a[5][20],t[20];
 int main() {
-	scanf("%d %d",&n,&m);
-	for(int i=n;i;i--) {
-		p[i].i=i;
-		p[i].nxt=p+i+1;
-		p[i].pre=p+i-1;
-	}
-	p[n].nxt=p+1,p[1].pre=p+n;
-	it=p+1;
-	n--;
-	for(int t=1;n;t++,it=it->nxt) {
-//		printf("%d %d\n",it->i,t==m);
-		if(t==m) {
-			t=0;
-			n--;
-			it->pre->nxt=it->nxt;
-			it->nxt->pre=it->pre;
+	for(int i=0;i<5;i++) read(a[i]);
+	for(int i=0;i<5;i++) {
+		for(int j=i+1;j<5;j++) {
+			if(strcmp(a[i],a[j])<0) {
+				strcpy(t,a[i]);
+				strcpy(a[i],a[j]);
+				strcpy(a[j],t);
+			}
 		}
 	}
-	printf("%d\n",it->i);
+	for(int i=0;i<5;i++) printf("%s ",a[i]);
+	
 	return 0;
 }
